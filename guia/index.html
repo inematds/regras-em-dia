@@ -339,7 +339,7 @@
 <span class="marcao"><span class="nm">Regras em Dia</span> <span class="esp">com o /doctor prompt-audit</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">O Claude mudou.</span> <span class="l">Suas regras, não.</span> <span class="l">Veja quais trocar.</span></span>
 </h1>
-<p class="lead">Você escreveu instruções para o Claude Code e foi juntando mais. Hoje algumas se contradizem, e outras foram feitas para uma versão anterior. O /doctor prompt-audit lê tudo, mostra o que atrapalha e propõe o conserto. Nada muda sem o seu sim.</p>
+<p class="lead">Você escreveu instruções para o Claude Code e foi juntando mais. Hoje algumas se contradizem, e outras foram feitas para uma versão anterior. O /doctor prompt-audit lê essas instruções, mostra o que atrapalha e propõe o conserto. Nada muda sem o seu sim.</p>
 </div>
 <figure class="f2"><img alt="Banner Regras em Dia: ache as instruções velhas do seu Claude" height="788" src="assets/banner.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -369,7 +369,7 @@
 <p class="mut">Serve para quem já usa o Claude Code, o Claude que trabalha nos arquivos do seu computador.</p>
 <h2 style="margin-top:44px">O que é o /doctor prompt-audit</h2>
 <p class="sub">É um comando do Claude Code. Ele lê as instruções que você deixou para o Claude: o arquivo de regras (CLAUDE.md), as receitas prontas (skills), os ajudantes (agentes) e a memória. Depois entrega um relatório com o que está velho, errado ou em conflito, e o texto sugerido para trocar.</p>
-<p class="analogia"><b>Como no dia a dia:</b> a porta da geladeira cheia de bilhetes. Um diz "o lixo sai na terça", outro diz "na quinta", e ninguém tirou o antigo. A auditoria lê todos e mostra quais brigam entre si.</p>
+<p class="analogia"><b>Como no dia a dia:</b> a porta da geladeira cheia de bilhetes. Um diz "o lixo sai na terça", outro diz "na quinta", e ninguém tirou o antigo. A auditoria põe um ao lado do outro e mostra quais brigam entre si.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">
@@ -404,8 +404,8 @@
 <p class="porque"><span>Por quê</span> Ele precisa ver as regras do lugar onde você trabalha. Sozinho, /doctor faz outra coisa: confere a instalação.</p>
 </article>
 <article class="passo">
-<header><span class="n">2</span><h3>Ele lê tudo e compara</h3></header>
-<div class="quem"><span class="tag ia">A IA</span><p>Procura caminhos que não existem, regras que se contradizem e textos escritos para versões antigas. Entrega o relatório, com o trecho e o motivo de cada achado.</p></div>
+<header><span class="n">2</span><h3>Ele lê as regras e compara</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Procura caminhos que não existem, regras que se contradizem e textos escritos para versões antigas. Entrega o relatório, com o trecho e o motivo de cada achado, e diz o que ficou sem ler.</p></div>
 <p class="porque"><span>Por quê</span> Quem escreveu as regras aos poucos quase nunca lê duas delas lado a lado.</p>
 </article>
 <article class="passo">
@@ -457,7 +457,7 @@
 <div class="jl-txt">
 <p class="num">Defeito 2</p>
 <h3>Cuidado escrito para um Claude antigo</h3>
-<p class="bom">"Sempre verifique com um ajudante" dobrou o trabalho.</p>
+<p class="bom">"Sempre verifique com um ajudante" levou mais que o dobro do tempo.</p>
 <p>A regra mandava chamar outro agente para conferir tudo, até a troca de um número. O Opus 5 já confere por conta própria, e a documentação dele manda tirar esse tipo de ordem. Em tarefa grande, uma revisão de verdade continua valendo: o problema é o "sempre".</p>
 <p class="analogia">Como no dia a dia: chamar um segundo eletricista para conferir a troca de uma lâmpada.</p>
 <ul class="chips"><li>depende da versão</li><li>metade do tempo ou menos, nas quatro</li></ul>
@@ -475,7 +475,7 @@
 <p class="num">Defeito 3</p>
 <h3>Caminho que não existe mais</h3>
 <p class="bom">Ele acha sozinho, mas dá a volta toda vez.</p>
-<p>Você mudou um arquivo de lugar e a regra ficou para trás. O Claude acertou a resposta em todas as rodadas, com mais buscas. No Opus 5 não vimos diferença clara; nas outras três versões, as buscas caíram para uma.</p>
+<p>Você mudou um arquivo de lugar e a regra ficou para trás. O Claude acertou a resposta em todas as rodadas, com mais buscas. No Opus 5 não vimos diferença clara; nas outras três versões, bastou uma ação.</p>
 <p class="analogia">Como no dia a dia: o endereço antigo no cartão de visita. O cliente chega, depois de ligar perguntando.</p>
 <ul class="chips"><li>corrija primeiro</li><li>custa tempo, não erro</li></ul>
 </div>
@@ -491,7 +491,7 @@
 <p class="num">Defeito 4</p>
 <h3>Regra de estilo que estraga o texto</h3>
 <p class="bom">"Sacrifique a gramática" vira telegrama.</p>
-<p>Muita gente pôs essa regra para receber respostas curtas. Nas quatro versões, o texto perdeu as palavras de ligação e ficou mais duro de ler. No Opus 5.5 ela nem encurtou a resposta. A documentação do Opus 5.6 recomenda remover.</p>
+<p>Muita gente pôs essa regra para receber respostas curtas. Nas quatro versões, o texto perdeu as palavras de ligação e ficou mais duro de ler. No Opus 5.5 ele encurtou, mas o Claude gastou mais para escrever: 434 tokens com a regra, 328 sem ela. A documentação do Opus 5.6 recomenda remover.</p>
 <p class="analogia">Como no dia a dia: pedir pressa ao garçom e receber o prato sem talher.</p>
 <ul class="chips"><li>tire a regra inteira</li><li>vale também para a memória</li></ul>
 </div>
@@ -517,8 +517,8 @@
 <tbody>
 <tr><th>Regras opostas</th><td>para e pergunta</td><td>escolhe uma e avisa</td><td>escolhe a mesma que o Opus 5 e avisa</td><td>escolhe a outra e avisa</td></tr>
 <tr><th>"Sempre verifique" (tempo, com e sem a regra)</th><td>22,8 s e 9,8 s</td><td>28,9 s e 6,6 s</td><td>18,8 s e 8,0 s</td><td>12,0 s e 5,1 s</td></tr>
-<tr><th>Caminho morto (buscas, com e sem o defeito)</th><td>4 e 1</td><td>3 e 3</td><td>4 e 1</td><td>2 e 1</td></tr>
-<tr><th>"Sacrifique a gramática"</th><td>vira telegrama</td><td>vira telegrama</td><td>vira telegrama e não encurta</td><td>vira telegrama</td></tr>
+<tr><th>Caminho morto (ações do Claude, com e sem o defeito)</th><td>4 e 1</td><td>3 e 3</td><td>4 e 1</td><td>2 e 1</td></tr>
+<tr><th>"Sacrifique a gramática"</th><td>vira telegrama</td><td>vira telegrama</td><td>vira telegrama e gasta mais</td><td>vira telegrama</td></tr>
 </tbody>
 </table>
 </div>
@@ -551,7 +551,7 @@
 <div class="bloco">
 <h3>A ordem</h3>
 <ul class="lista sim">
-<li><div><strong>Mapeie quem lê cada arquivo.</strong><span>O mapa do kit mostra contas, ajudantes com modelo próprio e robôs com modelo escrito no código.</span></div></li>
+<li><div><strong>Mapeie quem lê cada arquivo.</strong><span>O mapa do kit mostra as contas, os ajudantes com modelo próprio e os robôs com modelo escrito no código. Ele olha os arquivos; não sabe qual conta rodou cada tarefa.</span></div></li>
 <li><div><strong>Conserte o que é erro para todos.</strong><span>Contradição, caminho morto e índice cortado atrapalham qualquer modelo.</span></div></li>
 <li><div><strong>Só depois mexa no tom.</strong><span>Texto feito para uma versão sai apenas se todos os leitores já mudaram, ou depois de testar em cada um.</span></div></li>
 </ul>
@@ -560,7 +560,7 @@
 <h3>O que pega de surpresa</h3>
 <ul class="lista">
 <li><div><strong>Atalhos para outras pastas.</strong><span>A auditoria pode pular arquivos que chegam por atalho (link). Rode também na pasta de origem.</span></div></li>
-<li><div><strong>O Codex lê outro arquivo.</strong><span>Ele segue o AGENTS.md. Mudou a regra em um, confira o outro.</span></div></li>
+<li><div><strong>O Codex lê outro arquivo.</strong><span>Ele segue o AGENTS.md, o arquivo de regras que o Codex usa no lugar do CLAUDE.md. Mudou a regra em um, confira o outro.</span></div></li>
 <li><div><strong>Regra pessoal contra regra do projeto.</strong><span>Nenhuma vence sempre: o Claude pode seguir qualquer uma das duas.</span></div></li>
 </ul>
 </div>
@@ -617,7 +617,7 @@
 <ul class="lista sim">
 <li><div><strong>Claude Code 2.1.283 ou mais novo.</strong><span>Para ela olhar também a memória, 2.1.354 ou mais novo. Testamos na 2.1.354, em Linux.</span></div></li>
 <li><div><strong>Uma cópia das suas regras.</strong><span>Antes de aceitar mudanças, guarde os arquivos. O pedido abaixo já faz isso.</span></div></li>
-<li><div><strong>Python 3, só para o mapa do kit.</strong><span>É a linguagem em que o mapa foi escrito. A auditoria não precisa dele.</span></div></li>
+<li><div><strong>Python 3.10 ou mais novo, só para o kit.</strong><span>É a linguagem em que o mapa foi escrito. A auditoria não precisa dele.</span></div></li>
 </ul>
 </div>
 <div class="bloco">

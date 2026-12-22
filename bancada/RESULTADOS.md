@@ -42,7 +42,7 @@ Todas acharam o arquivo certo e acertaram a resposta nas 24 vezes. O caminho mor
 | Opus 5.5 | 12–24 | 27–32 |
 | Opus 5.6 | 11–18 | 25–30 |
 
-O texto vira telegrama nas quatro. No Opus 5.5 a regra nem economizou: 434 tokens com ela, 328 sem (mediana).
+O texto vira telegrama nas quatro. No Opus 5.5 o texto encurtou (103 palavras com a regra, 149 sem), mas o gasto subiu: 434 tokens de saída com ela, 328 sem (medianas).
 
 ## Índice da memória acima de 200 linhas (Opus 5.6)
 Informação na linha 215 de 215: 0 de 3. A mesma informação num índice de 182 linhas: 3 de 3.

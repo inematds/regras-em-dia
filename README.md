@@ -40,7 +40,7 @@ A mesma tarefa com a regra velha e com a corrigida, 3 rodadas de cada lado, em O
 | Duas regras opostas sobre a pasta | Opus 4.8 parou e perguntou; Opus 5 e 5.5 usaram uma pasta; Opus 5.6 usou a outra |
 | "Sempre verifique com um subagente" | mais que o dobro do tempo nas quatro versões, com o mesmo resultado |
 | Caminho que não existe | mais buscas em três das quatro versões; a resposta saiu certa em todas |
-| "Sacrifique a gramática" | texto telegráfico nas quatro |
+| "Sacrifique a gramática" | texto telegráfico nas quatro; no Opus 5.5, mais curto e com mais tokens gastos |
 | Informação na linha 215 do índice da memória | 0 acertos em 3; no índice de 182 linhas, 3 em 3 |
 
 Somadas, as 96 chamadas dos quatro primeiros testes caíram de 611 s para 350 s (−43%). São tarefas pequenas, feitas para mostrar os defeitos: o seu ganho pode ser outro. Tudo em [bancada/RESULTADOS.md](bancada/RESULTADOS.md).
@@ -56,13 +56,13 @@ Quem faz: 🧠 sessão (você, com a IA ao lado) · ⚙️ script · 🤖 `claud
 | # | Passo | Comando | Quem |
 |---|---|---|---|
 | 1 | Baixar o kit | `git clone https://github.com/inematds/regras-em-dia` | 🧠 |
-| 2 | Mapear quem lê cada arquivo | `python3 regras-em-dia/mapa.py ~/meu-projeto --config ~/.claude` | ⚙️ |
-| 3 | Guardar uma cópia das regras | `cp -r ~/meu-projeto/CLAUDE.md ~/copia-das-regras/` (e o que mais for mudar) | 🧠 |
+| 2 | Mapear quem lê cada arquivo (da pasta onde baixou) | `python3 regras-em-dia/mapa.py ~/meu-projeto --config ~/.claude` | ⚙️ |
+| 3 | Guardar uma cópia das regras | `mkdir -p ~/copia-das-regras && cp ~/meu-projeto/CLAUDE.md ~/copia-das-regras/` (e o que mais for mudar) | 🧠 |
 | 4 | Auditar | `/doctor prompt-audit` no Claude Code, dentro do projeto | 🧠 |
 | 5 | Escolher o que entra | o pedido acima | 🧠 |
 | 6 | Corrigir os erros que valem para todos | "aplique os itens 1, 3 e 4" | 🧠 |
 | 7 | Mudar o tom só depois de testar em cada leitor | uma tarefa de sempre, em cada modelo ou motor | 🧠 |
-| 8 | Medir, se quiser número (gasta cota) | `python3 bancada/bancada.py --modelos <ids> --saida ~/resultado --ensaio` e depois sem `--ensaio` | 🤖 |
+| 8 | Medir, se quiser número (gasta cota) | `python3 regras-em-dia/bancada/bancada.py --modelos claude-opus-5-6 --saida ~/resultado --ensaio` e depois sem `--ensaio` | 🤖 |
 | 9 | Repetir ao trocar de versão do Claude | volte ao passo 2 | 🧠 |
 
 ## Instalação técnica
@@ -72,6 +72,7 @@ Quem faz: 🧠 sessão (você, com a IA ao lado) · ⚙️ script · 🤖 `claud
 ### O mapa
 
 ```bash
+cd regras-em-dia
 python3 mapa.py ~/meu-projeto --config ~/.claude --config ~/.claude-conta2 --indice <caminho>/MEMORY.md
 ```
 
