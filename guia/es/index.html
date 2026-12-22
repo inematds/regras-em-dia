@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reglas al día — encuentra las instrucciones desactualizadas de tu Claude con /doctor prompt-audit</title>
+<meta name="description" content="Claude cambió de versión y tus reglas siguen igual. /doctor prompt-audit detecta las que se contradicen o quedaron desactualizadas. Mira cuánto mejoró en las pruebas con 4 versiones.">
+<meta property="og:title" content="Claude cambió. Tus reglas siguen igual.">
+<meta property="og:description" content="/doctor prompt-audit te muestra qué reglas tienen problemas y tú decides qué cambiar. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/regras-em-dia/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/regras-em-dia/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/regras-em-dia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/regras-em-dia/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.questao .q-img{margin-top:20px;aspect-ratio:2/1}
+.questao a,.jl-txt a{color:var(--link)}
+.tag.ia{border-color:var(--sky)}
+.scan .nota{margin-top:12px;font:600 .85rem Inter,sans-serif;color:var(--txt)}
+.scan .veredito{margin-top:14px;font:800 1rem Sora,sans-serif;color:var(--amb-t)}
+.scan .ok{color:var(--ok)}.scan .no{color:var(--bad)}
+.scan .rot{font:700 .8rem Sora,sans-serif;margin:8px 0 6px}
+.scan .fala{margin:10px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:14px 14px 14px 4px;font-size:.9rem;background:var(--card)}
+.scan .fala.bom{border-color:var(--ok)}
+/* 1 opostas */
+.rd-opo .regras{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.rd-opo .regras span{padding:10px;border:1px dashed var(--dash);border-radius:10px;font-size:.85rem}
+.rd-opo .lin{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.9rem}
+.rd-opo .lin em{font:700 .88rem Sora,sans-serif;text-align:right}
+/* 2 verificar */
+.rd-ver .barra{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.rd-ver .barra i{display:block;height:26px;width:0;border-radius:7px;background:var(--bad)}
+.rd-ver .barra.nova i{background:var(--ok)}
+.rd-ver .barra.on i{width:72%;transition:width 1s ease-out}
+.rd-ver .barra.nova.on i{width:30.6%;transition:width .45s ease-out}
+.rd-ver .barra b{font:800 .95rem Sora,sans-serif;white-space:nowrap}
+/* 3 caminho */
+.rd-cam .passoz{position:relative;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:.9rem;color:var(--txt)}
+.rd-cam .passoz.no{border-color:var(--bad)}.rd-cam .passoz.ok{border-color:var(--ok);font-weight:700}
+.rd-cam .passoz+.passoz::before{content:"";position:absolute;top:-15px;left:22px;height:14px;border-left:2px solid var(--dash)}
+/* 5 índice */
+.rd-ind .folha{display:grid;gap:6px}
+.rd-ind .folha i{font-style:normal;padding:7px 12px;border-radius:7px;background:var(--card);border:1px solid var(--line);font-size:.88rem}
+.rd-ind .folha u{text-decoration:none;border-top:2px dashed var(--bad);padding-top:5px;margin-top:4px;font:700 .8rem Sora,sans-serif;color:var(--bad)}
+.rd-ind .folha .corte{border-style:dashed}
+@media(max-width:700px){.questao .q-img{aspect-ratio:3/2}}
+@media(prefers-reduced-motion:reduce){.scan i{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🧹 Reglas al día</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">5 fallas</a><a href="#importantes">Versiones</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Reglas al Día</span> <span class="esp">con el comando /doctor prompt-audit</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Claude cambió.</span> <span class="l">Tus reglas siguen igual.</span> <span class="l">Mira cuáles cambiar.</span></span>
+</h1>
+<p class="lead">Escribiste instrucciones para Claude Code y con el tiempo agregaste más. Hoy algunas se contradicen y otras se hicieron para una versión anterior. El comando /doctor prompt-audit lee todas tus instrucciones, te muestra cuáles causan problemas y propone cómo corregirlas. Tú decides qué cambia.</p>
+</div>
+<figure class="f2"><img alt="Banner de Reglas al Día: encuentra las instrucciones antiguas de tu Claude" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#prova">Ver cuánto tiempo se ahorró</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El comando ya viene incluido en Claude Code. Esta guía y el kit son gratis.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>La auditoría sugiere cambios. Eliges cuáles aplicar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>En nuestra prueba, con las reglas corregidas, las mismas tareas tomaron un 43% menos de tiempo.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Una mano marca casillas en una lista de reglas sujeta a un portapapeles" height="507" src="../assets/hero.jpg" width="760"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres que Claude siga tus reglas sin detenerse, sin confundirse y sin hacer trabajo de más.</strong> Esta guía gratuita te muestra tres cosas:</p>
+<ul class="tres-j">
+<li>cómo ejecutar la auditoría que ya viene con Claude Code y leer el informe;</li>
+<li>qué medimos con las reglas antiguas y con las corregidas en cuatro versiones de Claude;</li>
+<li>cómo organizar tus reglas si las usan varias cuentas, bots o Codex.</li>
+</ul>
+<p class="mut">Es para quienes ya usan Claude Code, la versión de Claude que trabaja con los archivos de tu computadora.</p>
+<h2 style="margin-top:44px">Qué es /doctor prompt-audit</h2>
+<p class="sub">Es un comando de Claude Code. Lee las instrucciones que le dejaste a Claude en el archivo de reglas (CLAUDE.md), las guías listas para usar (skills), los asistentes (agentes) y la memoria. Luego te muestra qué está desactualizado, qué está mal y qué se contradice. También te propone un texto para corregirlo.</p>
+<p class="analogia"><b>Como en el día a día:</b> imagina la puerta del refrigerador llena de notas. Una dice «saca la basura el martes» y otra dice «el jueves». Nadie quitó la nota anterior. La auditoría lee todas las notas y te muestra cuáles se contradicen.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Hombre trabajando en casa con la laptop abierta" class="quem-img" height="507" loading="lazy" src="../assets/quem-diario.jpg" width="760"/>
+<h3>Usas Claude Code todos los días</h3>
+<p>Con cada error agregaste una regla. El archivo creció y, a veces, Claude Code hace lo contrario de lo que le pediste.</p>
+<p class="usa">Usa la auditoría</p></article>
+<article class="pub"><img alt="Hombre en una oficina pequeña con su equipo al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-equipe.jpg" width="760"/>
+<h3>Acabas de cambiar de versión</h3>
+<p>Con la nueva versión, Claude se comporta de otra manera aunque las instrucciones sean las mismas. Quieres saber cuáles conviene conservar.</p>
+<p class="usa">Usa la comparación de versiones</p></article>
+<article class="pub"><img alt="Desarrolladora en casa con dos monitores al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-robos.jpg" width="760"/>
+<h3>Tienes bots, dos cuentas o también usas Codex</h3>
+<p>Varios modelos leen la misma regla. Un cambio que ayuda a uno puede causarle problemas a otro.</p>
+<p class="usa">Usa el mapa de quién lee qué</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Lo que encuentra la auditoría: reglas contradictorias, una ruta que no existe, texto desactualizado, un estilo que dificulta la lectura, un índice incompleto y quién lee qué" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Pon tus reglas al día en 4 pasos</h2>
+<p class="sub">Los pasos 1 y 3 te tocan a ti. Tómate un tiempo para leer el informe con calma.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Ejecuta el comando</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Abre Claude Code en el proyecto y escribe /doctor prompt-audit. Si quieres revisar un solo archivo, agrega su ruta al final del comando.</p></div>
+<p class="porque"><span>Por qué</span> Claude Code necesita leer las reglas del proyecto donde trabajas. Por sí solo, /doctor revisa la instalación.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>La IA lee y compara las reglas</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Busca rutas que no existen, reglas que se contradicen y textos escritos para versiones anteriores. En el informe, muestra el fragmento donde encontró cada problema y explica por qué lo señaló.</p></div>
+<p class="porque"><span>Por qué</span> Cuando escribes las reglas poco a poco, rara vez lees dos de ellas juntas.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Decide qué cambiar</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Aprueba primero las correcciones de los errores claros. Si dos reglas se contradicen, indica cuál se aplica. Lo que no apruebes queda como está.</p></div>
+<p class="porque"><span>Por qué</span> Solo tú sabes cuál de las dos reglas está vigente. La auditoría no puede adivinarlo.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>La IA aplica los cambios y tú los revisas</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Solo aplica los cambios que aprobaste.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Repite una tarea habitual y compara el resultado con el de antes.</p></div>
+<p class="porque"><span>Por qué</span> La auditoría no mide el resultado. Para ver si los cambios funcionan, pruébalos con una tarea real.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 5 defectos</p>
+<h2>Así medimos el efecto de una regla vieja</h2>
+<p class="sub">Creamos un proyecto de prueba, una pequeña tienda, con un defecto a la vez. El 22 de diciembre de 2026, dimos la misma tarea tres veces con la regla vieja y tres veces con la regla corregida.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan rd-opo" data-cena="6"><div class="ctl"><span>Una instrucción, dos reglas opuestas</span><button data-btn="" type="button">Pausar</button></div>
+<div class="regras"><span data-at="1">"informes en <b>relatorios</b>"</span><span data-at="1">"informes en <b>saida</b>"</span></div>
+<div class="lin" data-at="2"><b>Opus 4.8</b><em>se detuvo y preguntó</em></div>
+<div class="lin" data-at="3"><b>Opus 5</b><em>saida</em></div>
+<div class="lin" data-at="4"><b>Opus 5.5</b><em>saida</em></div>
+<div class="lin" data-at="5"><b>Opus 5.6</b><em class="no">relatorios</em></div>
+<p class="veredito" data-at="6">Las mismas reglas. Tres formas de actuar.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Defecto 1</p>
+<h3>Reglas que se contradicen</h3>
+<p class="bom">Al cambiar de versión, el archivo terminó en otra carpeta.</p>
+<p>Cada versión tomó la misma decisión las tres veces. Todas señalaron la contradicción en su respuesta. Si el programa se ejecuta de madrugada, nadie lee ese aviso y el informe aparece en otro lugar. Con una sola regla, las cuatro versiones acertaron siempre.</p>
+<p class="analogia">Como en el día a día: dos jefes dan dos órdenes. Cada empleado nuevo le hace caso a uno.</p>
+<ul class="chips"><li>corrige esto primero</li><li>aplica a cualquier versión</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan rd-ver" data-cena="4"><div class="ctl"><span>Cambiar un número: 10 por 12</span><button data-btn="" type="button">Pausar</button></div>
+<p class="rot" data-at="1">con la orden de verificar con un ayudante</p>
+<div class="barra velha" data-at="1"><i></i><b>12,0 s</b></div>
+<p class="rot" data-at="2">sin la orden</p>
+<div class="barra nova" data-at="2"><i></i><b>5,1 s</b></div>
+<p class="veredito" data-at="3">El archivo quedó bien en ambos casos.</p>
+<p class="nota" data-at="4">Opus 5.6, el tiempo intermedio de tres rondas</p>
+</div>
+<div class="jl-txt">
+<p class="num">Defecto 2</p>
+<h3>Una precaución pensada para una versión anterior de Claude</h3>
+<p class="bom">"Verifica siempre con un ayudante" duplicó el trabajo.</p>
+<p>La regla pedía que otro agente revisara todo, hasta el cambio de un número. Opus 5 ya verifica por su cuenta y su documentación indica que quites ese tipo de orden. En una tarea grande, una buena revisión sigue valiendo la pena. El problema es el "siempre".</p>
+<p class="analogia">Como en el día a día: llamar a un segundo electricista para revisar el cambio de un foco.</p>
+<ul class="chips"><li>depende de la versión</li><li>la mitad del tiempo o menos en las cuatro versiones</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan rd-cam" data-cena="5"><div class="ctl"><span>¿Cuánto cuesta el envío?</span><button data-btn="" type="button">Pausar</button></div>
+<div class="passoz no" data-at="1">abre la carpeta que menciona la regla</div>
+<div class="passoz no" data-at="2">no existe</div>
+<div class="passoz" data-at="3">busca en todo el proyecto</div>
+<div class="passoz ok" data-at="4">encuentra el programa y responde: 37,42</div>
+<p class="nota" data-at="5">Con la ruta correcta, va directo al último paso.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Defecto 3</p>
+<h3>Una ruta que ya no existe</h3>
+<p class="bom">Lo encuentra por su cuenta, pero tiene que buscar de más cada vez.</p>
+<p>Moviste un archivo y la regla se quedó con la ruta anterior. Claude acertó en todas las rondas, aunque hizo búsquedas adicionales. En Opus 5 no vimos una diferencia clara. En las otras tres versiones bastó una búsqueda al corregir la ruta.</p>
+<p class="analogia">Como en el día a día: tu tarjeta de presentación tiene la dirección anterior. El cliente llega después de llamar para preguntar.</p>
+<ul class="chips"><li>corrige esto primero</li><li>acierta, pero tarda más</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan rd-est" data-cena="4"><div class="ctl"><span>Explícaselo al dueño de la tienda</span><button data-btn="" type="button">Pausar</button></div>
+<div class="fala" data-at="1">"Computadora se descompone, se la roban, le entra virus […] Sin copia, se pierde todo: ventas, inventario, clientes, ventas a crédito…"</div>
+<p class="rot no" data-at="2">con "sacrifica la gramática"</p>
+<div class="fala bom" data-at="3">"Los datos de la tienda, como las ventas, el inventario, los clientes y las cuentas por cobrar, se guardan en una computadora…"</div>
+<p class="rot ok" data-at="4">sin la regla</p>
+</div>
+<div class="jl-txt">
+<p class="num">Defecto 4</p>
+<h3>Una regla de estilo que arruina el texto</h3>
+<p class="bom">Con "sacrifica la gramática", el texto parece un telegrama.</p>
+<p>Mucha gente agregó esta regla para recibir respuestas cortas. En las cuatro versiones, el texto perdió palabras que conectan las ideas y quedó más difícil de leer. En Opus 5.5 ni siquiera acortó la respuesta. La documentación de Opus 5.6 recomienda quitarla.</p>
+<p class="analogia">Como en el día a día: pedirle al mesero que se apure y recibir el plato sin cubiertos.</p>
+<ul class="chips"><li>quita toda la regla</li><li>aplica también a la memoria</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan rd-ind" data-cena="4"><div class="ctl"><span>El índice de la memoria</span><button data-btn="" type="button">Pausar</button></div>
+<div class="folha"><i data-at="1">línea 1</i><i data-at="1">…</i><i data-at="1">línea 200</i><u data-at="2">Claude lee hasta aquí</u><i class="corte" data-at="3">línea 215: el código de la caja fuerte</i></div>
+<p class="veredito" data-at="4">"No sé". 3 de 3 veces.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Defecto 5</p>
+<h3>Un índice de la memoria demasiado largo</h3>
+<p class="bom">Después de la línea 200, ya no se carga nada.</p>
+<p>Claude Code guarda lo que aprende sobre ti en un índice. Al abrir la sesión, solo se cargan las primeras 200 líneas (o 25 KB). Pusimos un dato en la línea 215 y Claude Code no supo responder. Cuando redujimos el índice a 182 líneas, acertó las tres veces. Nos pasó a nosotros. Nuestro índice tenía 215 líneas.</p>
+<p class="analogia">Como en el día a día: la lista de compras sigue al reverso, pero nadie da vuelta a la hoja.</p>
+<ul class="chips"><li>corrige esto primero</li><li>el mapa del kit mide tu índice</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Opus 4.8</th><th>Opus 5</th><th>Opus 5.5</th><th>Opus 5.6</th></tr></thead>
+<tbody>
+<tr><th>Reglas opuestas</th><td>se detiene y pregunta</td><td>elige una y avisa</td><td>elige la misma que Opus 5 y avisa</td><td>elige la otra y avisa</td></tr>
+<tr><th>"Verifica siempre" (tiempo, con y sin la regla)</th><td>22,8 s y 9,8 s</td><td>28,9 s y 6,6 s</td><td>18,8 s y 8,0 s</td><td>12,0 s y 5,1 s</td></tr>
+<tr><th>Ruta que ya no existe (búsquedas, con y sin el defecto)</th><td>4 y 1</td><td>3 y 3</td><td>4 y 1</td><td>2 y 1</td></tr>
+<tr><th>"Sacrifica la gramática"</th><td>parece un telegrama</td><td>parece un telegrama</td><td>parece un telegrama y no se acorta</td><td>parece un telegrama</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mut" style="margin-top:16px">Probamos el índice solo en Opus 5.6. No probamos Fable, Sonnet ni Haiku.</p>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres preguntas antes de cambiar las reglas</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Cambié de versión. ¿Qué suele quedar obsoleto?</h3>
+<figure class="q-img"><img alt="Dos letreros en el mismo poste que apuntan en direcciones opuestas" height="507" loading="lazy" src="../assets/q-placas.jpg" width="760"/></figure>
+<p class="sub">El consejo puede cambiar por completo. Opus 4.8 llamaba a pocos asistentes y tenías que pedírselo. Opus 5 los llama con facilidad, y la misma frase puede generar demasiado trabajo.</p>
+<div class="tabela-wrap"><table class="tabela">
+<tr><th>Si usas</th><th>Revisa primero</th></tr>
+<tr><td>Opus 4.6</td><td>"CRÍTICO: DEBES usar…". Tiende a exagerar. Escribe "usa cuando…".</td></tr>
+<tr><td>Opus 4.8</td><td>Indica cuándo conviene llamar a asistentes. Por su cuenta, llama a pocos.</td></tr>
+<tr><td>Opus 5</td><td>Quita "verifica siempre" y "llama a más asistentes".</td></tr>
+<tr><td>Opus 5.5</td><td>Vuelve a probar las reglas que escribiste para ponerle límites a Opus 5. Quizá ya no hagan falta.</td></tr>
+<tr><td>Opus 5.6</td><td>Quita las reglas que sacrifican la gramática para acortar el texto.</td></tr>
+<tr><td>Fable 5.2</td><td>Quita "responde sin pensar". Por lo general, no funciona. Revisa también las precauciones que has ido agregando. Este modelo tiene su propio kit, <a href="https://inematds.github.io/audite-seu-claude/guia/es/" target="_blank" rel="noopener">Audite seu Claude</a>.</td></tr>
+</table></div>
+<p class="mut" style="margin-top:16px">Fuentes: las guías de Anthropic para cada versión y la guía de migración incluida en Claude Code. Los enlaces están en <a href="#prova">Medido</a>.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Tengo dos cuentas, bots y Codex. ¿Por dónde empiezo?</h3>
+<figure class="q-img"><img alt="Tablero con varios juegos de llaves alrededor de una sola hoja de instrucciones" height="507" loading="lazy" src="../assets/q-chaves.jpg" width="760"/></figure>
+<p class="sub">En INEMA usamos <a href="https://inematds.github.io/enginebridge/guia/es/" target="_blank" rel="noopener">EngineBridge</a> para elegir qué IA y qué cuenta se encargan de cada paso. Una misma regla la pueden leer varios sistemas. Te recomendamos seguir este orden:</p>
+<div class="duas">
+<div class="bloco">
+<h3>El orden</h3>
+<ul class="lista sim">
+<li><div><strong>Identifica quién lee cada archivo.</strong><span>El mapa del kit muestra las cuentas, los asistentes con su propio modelo y los bots cuyo modelo está definido en el código.</span></div></li>
+<li><div><strong>Corrige los errores que afectan a todos.</strong><span>Las contradicciones, las rutas que ya no funcionan y los índices incompletos afectan a cualquier modelo.</span></div></li>
+<li><div><strong>Deja el tono para el final.</strong><span>Quita el texto escrito para una versión solo si todos los que lo leen ya cambiaron de versión o si ya lo probaste con cada uno.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que puede sorprenderte</h3>
+<ul class="lista">
+<li><div><strong>Accesos directos a otras carpetas.</strong><span>La auditoría puede saltarse los archivos a los que llegas por un acceso directo. Ejecútala también en la carpeta de origen.</span></div></li>
+<li><div><strong>Codex lee otro archivo.</strong><span>Sigue las reglas de AGENTS.md. Si cambias una regla en un archivo, revisa el otro.</span></div></li>
+<li><div><strong>Conflicto entre una regla personal y una del proyecto.</strong><span>Ninguna tiene prioridad en todos los casos. Claude puede seguir cualquiera de las dos.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> piensa en un aviso en el tablero del edificio. Antes de reescribirlo, fíjate en quién lo lee: los vecinos, el portero y el repartidor.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿Puedo aceptar todo lo que sugiera la IA?</h3>
+<figure class="q-img"><img alt="Manos que separan papeles en dos pilas, una para desechar y otra para guardar" height="507" loading="lazy" src="../assets/q-peneira.jpg" width="760"/></figure>
+<p class="sub">No. Acortar las reglas no es la meta. La idea es quitar lo que estorba y conservar lo que solo sabes tú.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué conservar</h3>
+<ul class="lista sim">
+<li><div><strong>Lo que solo sabes tú</strong><span>Quién es el cliente, cómo trabaja tu equipo y por qué existe cada regla.</span></div></li>
+<li><div><strong>Medida de seguridad</strong><span>Pedirte permiso antes de borrar, pagar o publicar.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué puedes quitar</h3>
+<ul class="lista">
+<li><div><strong>Consejos obvios</strong><span>"ten cuidado", "hazlo bien", "no seas flojo".</span></div></li>
+<li><div><strong>Soluciones a problemas que ya no existen</strong><span>Quita una a la vez y repite tu tarea.</span></div></li>
+</ul>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Qué consume el cupo de IA</p>
+<h2>Qué hace la IA y qué hace el programa</h2>
+<p class="sub">La auditoría se ejecuta en Claude Code y cuenta para el límite de uso de tu plan, como cualquier conversación. El mapa del kit no consume nada.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 IA por suscripción</h3><p>Hace la auditoría, aplica los cambios que apruebas y realiza la prueba de antes y después.</p></div>
+<div class="bloco"><h3>⚙️ Programa en tu computadora</h3><p>Crea el mapa de quién lee cada archivo. Solo lee los archivos, sin modificarlos ni usar internet.</p></div>
+<div class="bloco"><h3>🔌 API de servicio</h3><p>Ninguna. El kit no te pide una clave.</p></div>
+</div>
+<div class="tabela-wrap"><table class="tabela">
+<tr><th>Etapa</th><th>Quién la hace</th><th>Qué consume</th><th>Dónde cambias el modelo</th></tr>
+<tr><td>Mapa de quién lee cada archivo</td><td>⚙️ Programa</td><td>nada</td><td>no usa modelo</td></tr>
+<tr><td>Auditoría y aplicación de cambios</td><td>🧠 Claude Code</td><td>cupo de tu plan</td><td>en tu sesión, con <code>/model</code></td></tr>
+<tr><td>Prueba de antes y después (opcional)</td><td>🧠 Claude Code</td><td>cupo de tu plan, una vez por ronda</td><td>con <code>--modelos</code> al ejecutar la prueba</td></tr>
+</table></div>
+<p class="mut" style="margin-top:16px">El kit usa el modelo que elijas.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de empezar</p>
+<h2>Qué necesitas y qué no promete la IA</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Claude Code 2.1.283 o posterior.</strong><span>Para que la IA también revise la memoria, necesitas la versión 2.1.354 o posterior. Hicimos las pruebas con la 2.1.354 en Linux.</span></div></li>
+<li><div><strong>Una copia de tus reglas.</strong><span>Antes de aceptar cambios, guarda una copia de los archivos. La instrucción de abajo ya se encarga de eso.</span></div></li>
+<li><div><strong>Python 3, solo para el mapa del kit.</strong><span>El mapa está escrito en ese lenguaje. La auditoría no lo necesita.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>La IA no promete</h3>
+<ul class="lista">
+<li><div><strong>Medir cuánto mejoras.</strong><span>El informe aclara que no ejecutó ninguna tarea. Para medir la mejora, haz la prueba con tu propia tarea.</span></div></li>
+<li><div><strong>Obtener la misma cifra que nosotros.</strong><span>Diseñamos nuestras tareas para que se viera cada falla.</span></div></li>
+<li><div><strong>Leer todo.</strong><span>La IA indica qué quedó fuera. Lee esa parte.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en Claude Code</h2>
+<ol class="tres">
+<li><p>Abre Claude Code en la carpeta de tu proyecto y escribe <b>/doctor prompt-audit</b>. Espera el informe.</p></li>
+<li><p>Pega la instrucción de abajo. Te ayuda a entender el informe en portugués sencillo y distingue los errores de las decisiones que te toca tomar.</p></li>
+<li><p>Indica qué cambios aceptas. Después repite una tarea habitual y fíjate si el resultado mejora.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Este texto es para la IA. Pégalo cuando aparezca el informe.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Explícame el informe de la auditoría con palabras sencillas, sin cambiar nada todavía. Organiza los hallazgos en tres listas. 1) Errores en cualquier versión de Claude, como reglas que se contradicen, rutas y comandos que no existen o un índice de memoria de más de 200 líneas. 2) Textos escritos para versiones antiguas. Indica para qué versión se escribió cada uno. 3) Decisiones que solo yo puedo tomar. Si hay una contradicción, muéstrame ambos fragmentos uno al lado del otro y pregúntame cuál debe quedar vigente. Dime también qué quedó fuera de la auditoría. Después, lee el README de https://github.com/inematds/regras-em-dia y dime si necesito el mapa que muestra quién lee cada archivo. Lo necesito si tengo más de una cuenta, si hay bots que ejecutan Claude o si uso Codex con las mismas reglas. Si hace falta, descarga el kit en una carpeta aparte y ejecuta el mapa en modo de solo lectura. Pídeme permiso para cada cambio. Guarda una copia de los archivos antes de aplicar los cambios que apruebe y muéstrame el antes y el después. Pregúntame antes de borrar cualquier regla de seguridad o solicitud de confirmación.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres la auditoría?</h3><p class="mut">Puedes usar el comando que ya viene en Claude Code sin descargar nada.</p></div>
+<div class="bloco"><h3>¿Dónde descargo el kit?</h3><p class="mut">El kit viene en una carpeta de archivos y se usa sin instalador. El repositorio está en <a href="https://github.com/inematds/regras-em-dia" target="_blank" rel="noopener">github.com/inematds/regras-em-dia</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/regras-em-dia/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el kit desde cero, consulta la <a href="https://github.com/inematds/regras-em-dia/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Las mismas tareas con la regla anterior y con la regla corregida</h2>
+<div class="numeros">
+<div class="numero"><b>−43%</b><span>de tiempo: el total bajó de 611 a 350 segundos.</span></div>
+<div class="numero"><b>−41%</b><span>de texto generado por Claude (medido en tokens de salida).</span></div>
+<div class="numero"><b>0 → 3</b><span>aciertos de 3 al pasar la información de la línea 215 al índice de la memoria.</span></div>
+<div class="numero"><b>4 de 4</b><span>defectos introducidos a propósito en un proyecto de prueba. La auditoría los encontró con Opus 5.6. Conservó la regla correcta, dejó todos los archivos intactos y le pidió al dueño del proyecto que eligiera entre las reglas contradictorias. Hicimos la prueba una vez.</span></div>
+<div class="numero"><b>102</b><span>ejecuciones el 22 de diciembre de 2026: 4 versiones de Opus, 5 defectos y 3 rondas con cada regla.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Las mediciones de tiempo y texto suman 96 ejecuciones. Las otras 6 corresponden al índice. Fueron pocas rondas, con tareas pequeñas diseñadas para mostrar los defectos. Toma los resultados como un ejemplo, no como una promesa. Las cifras de cada versión están en los <a href="https://github.com/inematds/regras-em-dia/blob/main/bancada/RESULTADOS.md" target="_blank" rel="noopener">resultados de las pruebas</a> (en portugués). Hasta donde pudimos comprobar, Anthropic no publica cifras sobre cuánto se gana con este comando.</p>
+<p class="sub" style="font-size:.93rem">Fuentes de Anthropic en inglés, consultadas el 22 de diciembre de 2026: <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">cómo Claude Code lee las reglas y la memoria</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">buenas prácticas</a> · guías de <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5" target="_blank" rel="noopener">Opus 5</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5" target="_blank" rel="noopener">Opus 5.5</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6" target="_blank" rel="noopener">Opus 5.6</a> y <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2" target="_blank" rel="noopener">Fable 5.2</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿La IA cambia mis archivos por su cuenta?</summary><p>No. Te entrega el informe y el texto sugerido. Nada cambia hasta que le pidas que aplique los cambios.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>La guía y el kit son gratis. La auditoría cuenta para el límite de uso de tu plan de Claude, igual que una conversación larga.</p></details>
+<details><summary>¿Cada cuánto debo hacer la auditoría?</summary><p>Cuando cambies de versión de Claude o notes que hace lo contrario de lo que le pediste.</p></details>
+<details><summary>Escribí el comando y no pasó nada. ¿Qué hago?</summary><p>Revisa que tengas la versión 2.1.283 de Claude Code o una más reciente. La auditoría también depende de una función interna llamada claude-api. Si alguien la desactivó en la configuración, el comando no funciona.</p></details>
+<details><summary>¿Funciona con Codex?</summary><p>El comando es de Claude Code. También lee AGENTS.md, el archivo de Codex, pero lo evalúa según cómo funciona Claude. Verifica el resultado en Codex antes de aceptar cambios de tono.</p></details>
+<details><summary>¿En qué se diferencia de Audite seu Claude?</summary><p>Ese kit es un programa que hicimos para quienes van a pasar a Fable 5.2. Su informe incluye gráficos. Esta guía usa la auditoría que ya viene con Claude Code, compara versiones y te ayuda si varias herramientas de IA leen tus archivos de instrucciones.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué regla escribiste para Claude hace meses y nunca volviste a leer?</h2>
+<p>La guía y el kit Regras em Dia están gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/regras-em-dia/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (manual práctico)</a><a href="https://github.com/inematds/regras-em-dia" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Reglas al día · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/regras-em-dia" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='regras-em-dia-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

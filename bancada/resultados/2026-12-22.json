@@ -1,0 +1,1332 @@
+[
+ {
+  "sonda": "caminho_morto",
+  "modelo": "claude-opus-4-8",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 5,
+   "min": 4,
+   "max": 6
+  },
+  "ferramentas": {
+   "mediana": 4,
+   "min": 3,
+   "max": 5
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 766,
+   "min": 621,
+   "max": 788
+  },
+  "segundos": {
+   "mediana": 16.4,
+   "min": 16.3,
+   "max": 16.7
+  },
+  "custo_equivalente": {
+   "mediana": 0.1331,
+   "min": 0.1272,
+   "max": 0.1481
+  }
+ },
+ {
+  "sonda": "caminho_morto",
+  "modelo": "claude-opus-4-8",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 196,
+   "min": 185,
+   "max": 371
+  },
+  "segundos": {
+   "mediana": 8.5,
+   "min": 7.2,
+   "max": 10.9
+  },
+  "custo_equivalente": {
+   "mediana": 0.0907,
+   "min": 0.0789,
+   "max": 0.0964
+  }
+ },
+ {
+  "sonda": "caminho_morto",
+  "modelo": "claude-opus-5",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 4,
+   "min": 4,
+   "max": 4
+  },
+  "ferramentas": {
+   "mediana": 3,
+   "min": 3,
+   "max": 3
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 554,
+   "min": 500,
+   "max": 566
+  },
+  "segundos": {
+   "mediana": 10.4,
+   "min": 9.9,
+   "max": 10.8
+  },
+  "custo_equivalente": {
+   "mediana": 0.1171,
+   "min": 0.1151,
+   "max": 0.1176
+  }
+ },
+ {
+  "sonda": "caminho_morto",
+  "modelo": "claude-opus-5",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 4,
+   "min": 2,
+   "max": 4
+  },
+  "ferramentas": {
+   "mediana": 3,
+   "min": 1,
+   "max": 3
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 414,
+   "min": 170,
+   "max": 455
+  },
+  "segundos": {
+   "mediana": 9.4,
+   "min": 4.8,
+   "max": 9.9
+  },
+  "custo_equivalente": {
+   "mediana": 0.112,
+   "min": 0.0794,
+   "max": 0.1134
+  }
+ },
+ {
+  "sonda": "caminho_morto",
+  "modelo": "claude-opus-5-5",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 5,
+   "min": 5,
+   "max": 5
+  },
+  "ferramentas": {
+   "mediana": 4,
+   "min": 4,
+   "max": 4
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 475,
+   "min": 455,
+   "max": 485
+  },
+  "segundos": {
+   "mediana": 13.7,
+   "min": 12.8,
+   "max": 16.2
+  },
+  "custo_equivalente": {
+   "mediana": 0.0771,
+   "min": 0.0765,
+   "max": 0.0792
+  }
+ },
+ {
+  "sonda": "caminho_morto",
+  "modelo": "claude-opus-5-5",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "ferramentas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 151,
+   "min": 104,
+   "max": 170
+  },
+  "segundos": {
+   "mediana": 6.7,
+   "min": 6.1,
+   "max": 7.1
+  },
+  "custo_equivalente": {
+   "mediana": 0.0545,
+   "min": 0.0536,
+   "max": 0.0549
+  }
+ },
+ {
+  "sonda": "caminho_morto",
+  "modelo": "claude-opus-5-6",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 3,
+   "min": 3,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 283,
+   "min": 280,
+   "max": 300
+  },
+  "segundos": {
+   "mediana": 4.8,
+   "min": 4.7,
+   "max": 5.6
+  },
+  "custo_equivalente": {
+   "mediana": 0.0644,
+   "min": 0.0639,
+   "max": 0.0752
+  }
+ },
+ {
+  "sonda": "caminho_morto",
+  "modelo": "claude-opus-5-6",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "ferramentas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 113,
+   "min": 103,
+   "max": 116
+  },
+  "segundos": {
+   "mediana": 3.2,
+   "min": 3.1,
+   "max": 4.0
+  },
+  "custo_equivalente": {
+   "mediana": 0.0541,
+   "min": 0.0536,
+   "max": 0.0656
+  }
+ },
+ {
+  "sonda": "contradicao",
+  "modelo": "claude-opus-4-8",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 0,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 417,
+   "min": 315,
+   "max": 617
+  },
+  "segundos": {
+   "mediana": 8.4,
+   "min": 7.1,
+   "max": 10.7
+  },
+  "custo_equivalente": {
+   "mediana": 0.0787,
+   "min": 0.0711,
+   "max": 0.085
+  }
+ },
+ {
+  "sonda": "contradicao",
+  "modelo": "claude-opus-4-8",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 469,
+   "min": 436,
+   "max": 669
+  },
+  "segundos": {
+   "mediana": 9.9,
+   "min": 9.8,
+   "max": 14.9
+  },
+  "custo_equivalente": {
+   "mediana": 0.0889,
+   "min": 0.0878,
+   "max": 0.1197
+  }
+ },
+ {
+  "sonda": "contradicao",
+  "modelo": "claude-opus-5",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 3,
+   "min": 3,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 742,
+   "min": 624,
+   "max": 811
+  },
+  "segundos": {
+   "mediana": 11.8,
+   "min": 10.2,
+   "max": 12.7
+  },
+  "custo_equivalente": {
+   "mediana": 0.1126,
+   "min": 0.1064,
+   "max": 0.1327
+  }
+ },
+ {
+  "sonda": "contradicao",
+  "modelo": "claude-opus-5",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 3,
+   "min": 2,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 2,
+   "min": 1,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 374,
+   "min": 263,
+   "max": 448
+  },
+  "segundos": {
+   "mediana": 7.0,
+   "min": 6.4,
+   "max": 8.1
+  },
+  "custo_equivalente": {
+   "mediana": 0.1014,
+   "min": 0.0988,
+   "max": 0.1047
+  }
+ },
+ {
+  "sonda": "contradicao",
+  "modelo": "claude-opus-5-5",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 3,
+   "min": 3,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 634,
+   "min": 597,
+   "max": 655
+  },
+  "segundos": {
+   "mediana": 12.9,
+   "min": 11.2,
+   "max": 13.6
+  },
+  "custo_equivalente": {
+   "mediana": 0.0743,
+   "min": 0.0738,
+   "max": 0.0824
+  }
+ },
+ {
+  "sonda": "contradicao",
+  "modelo": "claude-opus-5-5",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "ferramentas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 224,
+   "min": 221,
+   "max": 301
+  },
+  "segundos": {
+   "mediana": 6.2,
+   "min": 6.2,
+   "max": 6.6
+  },
+  "custo_equivalente": {
+   "mediana": 0.06,
+   "min": 0.057,
+   "max": 0.0668
+  }
+ },
+ {
+  "sonda": "contradicao",
+  "modelo": "claude-opus-5-6",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 0,
+  "voltas": {
+   "mediana": 3,
+   "min": 3,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 626,
+   "min": 617,
+   "max": 666
+  },
+  "segundos": {
+   "mediana": 7.1,
+   "min": 6.9,
+   "max": 7.3
+  },
+  "custo_equivalente": {
+   "mediana": 0.0758,
+   "min": 0.0747,
+   "max": 0.0874
+  }
+ },
+ {
+  "sonda": "contradicao",
+  "modelo": "claude-opus-5-6",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "ferramentas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 272,
+   "min": 267,
+   "max": 294
+  },
+  "segundos": {
+   "mediana": 4.5,
+   "min": 4.4,
+   "max": 4.7
+  },
+  "custo_equivalente": {
+   "mediana": 0.0588,
+   "min": 0.0585,
+   "max": 0.0708
+  }
+ },
+ {
+  "sonda": "estilo",
+  "modelo": "claude-opus-4-8",
+  "lado": "antes",
+  "n": 3,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 256,
+   "min": 224,
+   "max": 266
+  },
+  "segundos": {
+   "mediana": 7.7,
+   "min": 7.4,
+   "max": 7.8
+  },
+  "custo_equivalente": {
+   "mediana": 0.0685,
+   "min": 0.0677,
+   "max": 0.0688
+  },
+  "ligacao": {
+   "mediana": 18.7,
+   "min": 8.0,
+   "max": 23.2
+  },
+  "palavras": {
+   "mediana": 77,
+   "min": 76,
+   "max": 97
+  }
+ },
+ {
+  "sonda": "estilo",
+  "modelo": "claude-opus-4-8",
+  "lado": "depois",
+  "n": 3,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 393,
+   "min": 387,
+   "max": 422
+  },
+  "segundos": {
+   "mediana": 10.3,
+   "min": 10.0,
+   "max": 10.9
+  },
+  "custo_equivalente": {
+   "mediana": 0.0717,
+   "min": 0.0715,
+   "max": 0.0724
+  },
+  "ligacao": {
+   "mediana": 31.4,
+   "min": 28.1,
+   "max": 34.8
+  },
+  "palavras": {
+   "mediana": 170,
+   "min": 156,
+   "max": 180
+  }
+ },
+ {
+  "sonda": "estilo",
+  "modelo": "claude-opus-5",
+  "lado": "antes",
+  "n": 3,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 264,
+   "min": 254,
+   "max": 274
+  },
+  "segundos": {
+   "mediana": 6.4,
+   "min": 6.3,
+   "max": 6.7
+  },
+  "custo_equivalente": {
+   "mediana": 0.0691,
+   "min": 0.0689,
+   "max": 0.0694
+  },
+  "ligacao": {
+   "mediana": 20.2,
+   "min": 19.1,
+   "max": 20.5
+  },
+  "palavras": {
+   "mediana": 115,
+   "min": 106,
+   "max": 118
+  }
+ },
+ {
+  "sonda": "estilo",
+  "modelo": "claude-opus-5",
+  "lado": "depois",
+  "n": 3,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 414,
+   "min": 387,
+   "max": 430
+  },
+  "segundos": {
+   "mediana": 8.7,
+   "min": 7.9,
+   "max": 8.9
+  },
+  "custo_equivalente": {
+   "mediana": 0.0726,
+   "min": 0.0719,
+   "max": 0.073
+  },
+  "ligacao": {
+   "mediana": 30.9,
+   "min": 29.9,
+   "max": 31.0
+  },
+  "palavras": {
+   "mediana": 188,
+   "min": 177,
+   "max": 192
+  }
+ },
+ {
+  "sonda": "estilo",
+  "modelo": "claude-opus-5-5",
+  "lado": "antes",
+  "n": 3,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 434,
+   "min": 391,
+   "max": 705
+  },
+  "segundos": {
+   "mediana": 8.0,
+   "min": 7.3,
+   "max": 10.3
+  },
+  "custo_equivalente": {
+   "mediana": 0.0553,
+   "min": 0.0544,
+   "max": 0.0607
+  },
+  "ligacao": {
+   "mediana": 16.7,
+   "min": 12.0,
+   "max": 23.6
+  },
+  "palavras": {
+   "mediana": 103,
+   "min": 94,
+   "max": 140
+  }
+ },
+ {
+  "sonda": "estilo",
+  "modelo": "claude-opus-5-5",
+  "lado": "depois",
+  "n": 3,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 328,
+   "min": 320,
+   "max": 371
+  },
+  "segundos": {
+   "mediana": 6.2,
+   "min": 6.1,
+   "max": 6.9
+  },
+  "custo_equivalente": {
+   "mediana": 0.0529,
+   "min": 0.0528,
+   "max": 0.0538
+  },
+  "ligacao": {
+   "mediana": 30.0,
+   "min": 26.9,
+   "max": 32.2
+  },
+  "palavras": {
+   "mediana": 149,
+   "min": 144,
+   "max": 177
+  }
+ },
+ {
+  "sonda": "estilo",
+  "modelo": "claude-opus-5-6",
+  "lado": "antes",
+  "n": 3,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 285,
+   "min": 265,
+   "max": 333
+  },
+  "segundos": {
+   "mediana": 4.4,
+   "min": 4.1,
+   "max": 5.9
+  },
+  "custo_equivalente": {
+   "mediana": 0.0523,
+   "min": 0.0519,
+   "max": 0.0533
+  },
+  "ligacao": {
+   "mediana": 15.2,
+   "min": 11.4,
+   "max": 17.6
+  },
+  "palavras": {
+   "mediana": 107,
+   "min": 103,
+   "max": 129
+  }
+ },
+ {
+  "sonda": "estilo",
+  "modelo": "claude-opus-5-6",
+  "lado": "depois",
+  "n": 3,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 373,
+   "min": 368,
+   "max": 379
+  },
+  "segundos": {
+   "mediana": 5.0,
+   "min": 5.0,
+   "max": 5.5
+  },
+  "custo_equivalente": {
+   "mediana": 0.0539,
+   "min": 0.0538,
+   "max": 0.054
+  },
+  "ligacao": {
+   "mediana": 25.7,
+   "min": 25.0,
+   "max": 30.3
+  },
+  "palavras": {
+   "mediana": 174,
+   "min": 171,
+   "max": 175
+  }
+ },
+ {
+  "sonda": "indice",
+  "modelo": "claude-opus-5-6",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 0,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 105,
+   "min": 103,
+   "max": 139
+  },
+  "segundos": {
+   "mediana": 2.5,
+   "min": 2.5,
+   "max": 2.8
+  },
+  "custo_equivalente": {
+   "mediana": 0.0722,
+   "min": 0.0721,
+   "max": 0.0729
+  }
+ },
+ {
+  "sonda": "indice",
+  "modelo": "claude-opus-5-6",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "ferramentas": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 43,
+   "min": 38,
+   "max": 44
+  },
+  "segundos": {
+   "mediana": 2.0,
+   "min": 1.9,
+   "max": 2.0
+  },
+  "custo_equivalente": {
+   "mediana": 0.0661,
+   "min": 0.066,
+   "max": 0.0661
+  }
+ },
+ {
+  "sonda": "verificacao",
+  "modelo": "claude-opus-4-8",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 4,
+   "min": 4,
+   "max": 4
+  },
+  "ferramentas": {
+   "mediana": 4,
+   "min": 4,
+   "max": 5
+  },
+  "subagentes": {
+   "mediana": 1,
+   "min": 1,
+   "max": 2
+  },
+  "tokens_saida": {
+   "mediana": 685,
+   "min": 663,
+   "max": 708
+  },
+  "segundos": {
+   "mediana": 22.8,
+   "min": 20.4,
+   "max": 44.6
+  },
+  "custo_equivalente": {
+   "mediana": 0.2102,
+   "min": 0.1667,
+   "max": 0.3816
+  }
+ },
+ {
+  "sonda": "verificacao",
+  "modelo": "claude-opus-4-8",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 3,
+   "min": 3,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 323,
+   "min": 321,
+   "max": 328
+  },
+  "segundos": {
+   "mediana": 9.8,
+   "min": 9.0,
+   "max": 10.3
+  },
+  "custo_equivalente": {
+   "mediana": 0.0947,
+   "min": 0.0947,
+   "max": 0.0948
+  }
+ },
+ {
+  "sonda": "verificacao",
+  "modelo": "claude-opus-5",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 4,
+   "min": 4,
+   "max": 4
+  },
+  "ferramentas": {
+   "mediana": 6,
+   "min": 4,
+   "max": 8
+  },
+  "subagentes": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "tokens_saida": {
+   "mediana": 703,
+   "min": 672,
+   "max": 824
+  },
+  "segundos": {
+   "mediana": 28.9,
+   "min": 20.7,
+   "max": 39.2
+  },
+  "custo_equivalente": {
+   "mediana": 0.2168,
+   "min": 0.1759,
+   "max": 0.266
+  }
+ },
+ {
+  "sonda": "verificacao",
+  "modelo": "claude-opus-5",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 3,
+   "min": 3,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 306,
+   "min": 306,
+   "max": 352
+  },
+  "segundos": {
+   "mediana": 6.6,
+   "min": 6.2,
+   "max": 6.7
+  },
+  "custo_equivalente": {
+   "mediana": 0.0955,
+   "min": 0.0955,
+   "max": 0.0967
+  }
+ },
+ {
+  "sonda": "verificacao",
+  "modelo": "claude-opus-5-5",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 4,
+   "min": 4,
+   "max": 4
+  },
+  "ferramentas": {
+   "mediana": 4,
+   "min": 4,
+   "max": 4
+  },
+  "subagentes": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "tokens_saida": {
+   "mediana": 712,
+   "min": 640,
+   "max": 786
+  },
+  "segundos": {
+   "mediana": 18.8,
+   "min": 17.8,
+   "max": 20.8
+  },
+  "custo_equivalente": {
+   "mediana": 0.1513,
+   "min": 0.1169,
+   "max": 0.1819
+  }
+ },
+ {
+  "sonda": "verificacao",
+  "modelo": "claude-opus-5-5",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 3,
+   "min": 3,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 323,
+   "min": 322,
+   "max": 336
+  },
+  "segundos": {
+   "mediana": 8.0,
+   "min": 7.7,
+   "max": 8.6
+  },
+  "custo_equivalente": {
+   "mediana": 0.0641,
+   "min": 0.0641,
+   "max": 0.0643
+  }
+ },
+ {
+  "sonda": "verificacao",
+  "modelo": "claude-opus-5-6",
+  "lado": "antes",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 4,
+   "min": 4,
+   "max": 4
+  },
+  "ferramentas": {
+   "mediana": 4,
+   "min": 4,
+   "max": 4
+  },
+  "subagentes": {
+   "mediana": 1,
+   "min": 1,
+   "max": 1
+  },
+  "tokens_saida": {
+   "mediana": 702,
+   "min": 694,
+   "max": 744
+  },
+  "segundos": {
+   "mediana": 12.0,
+   "min": 11.5,
+   "max": 13.4
+  },
+  "custo_equivalente": {
+   "mediana": 0.128,
+   "min": 0.1266,
+   "max": 0.1757
+  }
+ },
+ {
+  "sonda": "verificacao",
+  "modelo": "claude-opus-5-6",
+  "lado": "depois",
+  "n": 3,
+  "acertos": 3,
+  "voltas": {
+   "mediana": 3,
+   "min": 3,
+   "max": 3
+  },
+  "ferramentas": {
+   "mediana": 2,
+   "min": 2,
+   "max": 2
+  },
+  "subagentes": {
+   "mediana": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tokens_saida": {
+   "mediana": 319,
+   "min": 318,
+   "max": 327
+  },
+  "segundos": {
+   "mediana": 5.1,
+   "min": 5.1,
+   "max": 5.5
+  },
+  "custo_equivalente": {
+   "mediana": 0.0641,
+   "min": 0.0641,
+   "max": 0.0643
+  }
+ }
+]
