@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Up-to-Date Rules — find outdated Claude instructions with /doctor prompt-audit</title>
+<title>Rules Up to Date — find outdated Claude instructions with /doctor prompt-audit</title>
 <meta name="description" content="Claude got an update. Your rules stayed the same. Use /doctor prompt-audit to find rules that conflict or are out of date. See how much performance improved across 4 versions.">
 <meta property="og:title" content="Claude changed. Your rules stayed the same.">
 <meta property="og:description" content="Use /doctor prompt-audit to see which rules need attention. You decide what to change. Free at inema.club.">
@@ -323,7 +323,7 @@
 <body>
 <div class="topo"><div class="wrap">
   <span class="marca">
-    <a class="logo" href="#top">🧹 Up-to-Date Rules</a>
+    <a class="logo" href="#top">🧹 Rules Up to Date</a>
     <span class="sep" aria-hidden="true">|</span>
     <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
     <span class="sep" aria-hidden="true">-</span>
@@ -336,12 +336,12 @@
 <header class="hero" id="top"><div class="wrap">
 <div class="h-top">
 <h1>
-<span class="marcao"><span class="nm">Regras em Dia</span> <span class="esp">with /doctor prompt-audit</span></span><span class="vh">: </span>
+<span class="marcao"><span class="nm">Rules Up to Date</span> <span class="esp">with /doctor prompt-audit</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">Claude changed.</span> <span class="l">Your rules didn’t.</span> <span class="l">See what to change.</span></span>
 </h1>
 <p class="lead">You wrote some rules for Claude Code and added more over time. Now some rules conflict, and others were written for an older version. /doctor prompt-audit reads your rules, flags what gets in the way, and suggests fixes. Every change needs your approval.</p>
 </div>
-<figure class="f2"><img alt="Regras em Dia banner: Find outdated rules for Claude Code" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<figure class="f2"><img alt="Rules Up to Date banner: Find outdated rules for Claude Code" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copy the prompt and get started</a>
@@ -424,24 +424,24 @@
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 5 problems</p>
-<h2>How old rules affect the results</h2>
-<p class="sub">We built a small shop as a test project and tested one problem at a time. On December 22, 2026, we ran the same task three times with the old rule and three times with the corrected rule.</p>
+<h2>We measured what happens when old rules stick around</h2>
+<p class="sub">We built a small test shop with one problem at a time. On December 22, 2026, we ran the same task three times with the old rule and three times with the corrected rule.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan rd-opo" data-cena="6"><div class="ctl"><span>One prompt, two conflicting rules</span><button data-btn="" type="button">Pause</button></div>
-<div class="regras"><span data-at="1">"put reports in <b>relatorios</b>"</span><span data-at="1">"put reports in <b>saida</b>"</span></div>
+<div class="regras"><span data-at="1">"save reports in <b>reports</b>"</span><span data-at="1">"save reports in <b>output</b>"</span></div>
 <div class="lin" data-at="2"><b>Opus 4.8</b><em>stopped and asked</em></div>
-<div class="lin" data-at="3"><b>Opus 5</b><em>saida</em></div>
-<div class="lin" data-at="4"><b>Opus 5.5</b><em>saida</em></div>
-<div class="lin" data-at="5"><b>Opus 5.6</b><em class="no">relatorios</em></div>
-<p class="veredito" data-at="6">Same rules. Three different reactions.</p>
+<div class="lin" data-at="3"><b>Opus 5</b><em>output</em></div>
+<div class="lin" data-at="4"><b>Opus 5.5</b><em>output</em></div>
+<div class="lin" data-at="5"><b>Opus 5.6</b><em class="no">reports</em></div>
+<p class="veredito" data-at="6">Same rules. Three different responses.</p>
 </div>
 <div class="jl-txt">
 <p class="num">Problem 1</p>
 <h3>Conflicting rules</h3>
-<p class="bom">Switching versions changed where the file was saved.</p>
-<p>Each version made the same choice in all three runs. All four flagged the conflict in their replies. When a bot runs overnight, nobody reads that warning and the report ends up somewhere else. With just one rule, all four got it right every time.</p>
-<p class="analogia">Like in everyday life: two bosses give conflicting orders. Each new employee picks a boss to follow.</p>
+<p class="bom">Switching versions changed where the file went.</p>
+<p>Each version made the same choice on all three runs. They all pointed out the conflict in their replies. When a bot runs overnight, nobody reads the warning, and the report ends up somewhere else. With one rule, all four versions got it right every time.</p>
+<p class="analogia">Like in everyday life: two bosses give different orders. Each new employee follows one of them.</p>
 <ul class="chips"><li>fix this first</li><li>applies to every version</li></ul>
 </div>
 </article>
@@ -451,63 +451,63 @@
 <div class="barra velha" data-at="1"><i></i><b>12.0 s</b></div>
 <p class="rot" data-at="2">without the rule</p>
 <div class="barra nova" data-at="2"><i></i><b>5.1 s</b></div>
-<p class="veredito" data-at="3">The file came out right both ways.</p>
-<p class="nota" data-at="4">Opus 5.6, middle time out of three runs</p>
+<p class="veredito" data-at="3">The file was correct both ways.</p>
+<p class="nota" data-at="4">Opus 5.6, median time across three runs</p>
 </div>
 <div class="jl-txt">
 <p class="num">Problem 2</p>
-<h3>A precaution for an older version of Claude</h3>
+<h3>A safeguard for an older version of Claude</h3>
 <p class="bom">"Always check with a helper" more than doubled the time.</p>
-<p>The rule told Claude to have another agent check everything, even a change to one number. Opus 5 already checks its own work, and its documentation recommends removing rules like this. A full review still makes sense for big tasks. The problem is the word "always."</p>
-<p class="analogia">Like in everyday life: calling a second electrician to check that a light bulb was replaced correctly.</p>
-<ul class="chips"><li>depends on the version</li><li>half the time or less in all four versions</li></ul>
+<p>The rule told Claude to ask another AI agent to check everything, even a one-number change. Opus 5 already checks its own work, and its documentation recommends removing rules like this. A thorough review still makes sense for big tasks. The problem is the word "always."</p>
+<p class="analogia">Like in everyday life: calling a second electrician to check a light bulb replacement.</p>
+<ul class="chips"><li>depends on the version</li><li>half the time or less across all four versions</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan rd-cam" data-cena="5"><div class="ctl"><span>How much is shipping?</span><button data-btn="" type="button">Pause</button></div>
-<div class="passoz no" data-at="1">looks for the folder named in the rule</div>
+<div class="passoz no" data-at="1">tries to open the folder named in the rule</div>
 <div class="passoz no" data-at="2">the folder is missing</div>
 <div class="passoz" data-at="3">searches the whole project</div>
-<div class="passoz ok" data-at="4">finds the program and gives the answer: 37.42</div>
-<p class="nota" data-at="5">With the correct path, it goes straight to the last step.</p>
+<div class="passoz ok" data-at="4">finds the program and answers 37.42</div>
+<p class="nota" data-at="5">With the right path, Claude goes straight to the last step.</p>
 </div>
 <div class="jl-txt">
 <p class="num">Problem 3</p>
-<h3>A path that no longer exists</h3>
-<p class="bom">Claude finds it on its own, but takes the long way every time.</p>
-<p>You moved a file, and the rule still points to its old location. Claude got the right answer in every run after searching. We saw no clear difference with Opus 5. The other three versions needed just one action with the corrected path.</p>
-<p class="analogia">Like in everyday life: your business card still shows your old address. The customer makes it to the right place after calling for directions.</p>
-<ul class="chips"><li>fix this first</li><li>takes extra time</li></ul>
+<h3>An outdated file path</h3>
+<p class="bom">Claude finds the file on its own after a detour every time.</p>
+<p>You moved a file, and the rule still points to its old location. Claude got the right answer every time after doing extra searches. We saw little difference with Opus 5. With the other three versions, fixing the path usually brought it down to one action.</p>
+<p class="analogia">Like in everyday life: your business card has your old address. The customer gets there after calling for directions.</p>
+<ul class="chips"><li>fix this first</li><li>takes longer to get the right answer</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan rd-est" data-cena="4"><div class="ctl"><span>Explain it to the shop owner</span><button data-btn="" type="button">Pause</button></div>
-<div class="fala" data-at="1">"Computer breaks, gets stolen, gets virus […] No backup, everything gone: sales, inventory, customers, unpaid bills…"</div>
+<div class="fala" data-at="1">"Computer breaks, gets stolen, gets virus […] No backup, all gone: sales, inventory, customers, tabs…"</div>
 <p class="rot no" data-at="2">with "sacrifice grammar"</p>
-<div class="fala bom" data-at="3">"The shop's records for sales, inventory, customers, and money customers owe are stored on a computer…"</div>
+<div class="fala bom" data-at="3">"The shop's computer stores sales records, inventory, customer information, and what customers owe…"</div>
 <p class="rot ok" data-at="4">without the rule</p>
 </div>
 <div class="jl-txt">
 <p class="num">Problem 4</p>
-<h3>A style rule that makes text harder to read</h3>
-<p class="bom">"Sacrifice grammar" makes replies sound like telegrams.</p>
-<p>Many people added this rule to get shorter replies. All four versions dropped connecting words, making the text harder to read. Opus 5.5 wrote a shorter reply but used more tokens to write it. It used 434 tokens with the rule and 328 without it. The Opus 5.6 documentation recommends removing the rule.</p>
-<p class="analogia">Like in everyday life: you ask the waiter to hurry, and your food arrives without silverware.</p>
+<h3>A style rule that makes writing harder to read</h3>
+<p class="bom">"Sacrifice grammar" makes the writing choppy.</p>
+<p>Many people added this rule to get shorter answers. All four versions dropped connecting words, making the text harder to read. Opus 5.5 wrote a shorter answer and used more tokens to do it. It used 434 tokens with the rule and 328 without it. The Opus 5.6 documentation recommends removing the rule.</p>
+<p class="analogia">Like in everyday life: you ask your server to hurry, and your food comes without silverware.</p>
 <ul class="chips"><li>remove the whole rule</li><li>applies to memory too</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan rd-ind" data-cena="4"><div class="ctl"><span>The memory index</span><button data-btn="" type="button">Pause</button></div>
-<div class="folha"><i data-at="1">line 1</i><i data-at="1">…</i><i data-at="1">line 200</i><u data-at="2">Claude stops reading here</u><i class="corte" data-at="3">line 215: the safe combination</i></div>
+<div class="folha"><i data-at="1">line 1</i><i data-at="1">…</i><i data-at="1">line 200</i><u data-at="2">Claude stops here</u><i class="corte" data-at="3">line 215 has the safe code</i></div>
 <p class="veredito" data-at="4">"I don't know." 3 times out of 3.</p>
 </div>
 <div class="jl-txt">
 <p class="num">Problem 5</p>
-<h3>A memory index that's too long</h3>
-<p class="bom">Claude stops reading at line 200.</p>
-<p>Claude Code uses a memory index to keep track of what it learns about you. When a session starts, it loads only the first 200 lines (or 25 KB). We put a detail on line 215 and Claude couldn't answer. We shortened the index to 182 lines, and Claude got it right all three times. Our own index had 215 lines.</p>
-<p class="analogia">Like in everyday life: the shopping list continues on the back, but nobody turns it over.</p>
-<ul class="chips"><li>fix this first</li><li>the kit's map measures the index for you</li></ul>
+<h3>The memory index is too long</h3>
+<p class="bom">Claude stops loading the index at line 200.</p>
+<p>Claude Code keeps track of what it learns about you in an index. When a session starts, it loads only the first 200 lines (or 25 KB). We put a detail on line 215, and Claude couldn't answer the question. After we shortened the index to 182 lines, Claude got it right all three times. We ran into this ourselves. Our index had 215 lines.</p>
+<p class="analogia">Like in everyday life: the shopping list continues on the back, and nobody flips it over.</p>
+<ul class="chips"><li>fix this first</li><li>the kit's map checks the length for you</li></ul>
 </div>
 </article>
 </div>
@@ -517,12 +517,12 @@
 <tbody>
 <tr><th>Conflicting rules</th><td>stops and asks</td><td>picks one and flags the conflict</td><td>picks the same one as Opus 5 and flags the conflict</td><td>picks the other one and flags the conflict</td></tr>
 <tr><th>"Always check" (time with and without the rule)</th><td>22.8 s and 9.8 s</td><td>28.9 s and 6.6 s</td><td>18.8 s and 8.0 s</td><td>12.0 s and 5.1 s</td></tr>
-<tr><th>Broken path (Claude's actions with and without the problem)</th><td>4 and 1</td><td>3 and 3</td><td>4 and 1</td><td>2 and 1</td></tr>
-<tr><th>"Sacrifice grammar"</th><td>sounds like a telegram</td><td>sounds like a telegram</td><td>sounds like a telegram and uses more tokens</td><td>sounds like a telegram</td></tr>
+<tr><th>Outdated file path (actions Claude took before and after the fix)</th><td>4 and 1</td><td>3 and 3</td><td>4 and 1</td><td>2 and 1</td></tr>
+<tr><th>"Sacrifice grammar"</th><td>choppy writing</td><td>choppy writing</td><td>choppy writing and more tokens</td><td>choppy writing</td></tr>
 </tbody>
 </table>
 </div>
-<p class="mut" style="margin-top:16px">We tested the memory index only on Opus 5.6. We didn't test Fable, Sonnet, or Haiku.</p>
+<p class="mut" style="margin-top:16px">We tested the memory index only on Opus 5.6. We did not test Fable, Sonnet, or Haiku.</p>
 </div></section>
 
 <section id="importantes"><div class="wrap">
@@ -645,7 +645,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Explain the audit report in plain language. Wait before making any changes. Make three lists: 1) errors in any version of Claude, including conflicting rules, paths and commands that do not exist, and a memory index longer than 200 lines; 2) text written for older versions, with the version each item was written for; 3) decisions only I can make. When two rules conflict, show me both passages side by side and ask which one to follow. Also tell me what the audit did not read. Then read the README for https://github.com/inematds/regras-em-dia and tell me if I need the map that shows who reads each file. I need it if I have more than one account, have bots that call Claude, or use Codex with the same rules. If I need it, download the kit into a separate folder and run the map. It only reads files. Get my approval for each change. Back up the files first, apply only the changes I approve, and show me the before and after. Ask me before removing any safety rule or confirmation prompt.</pre>
+<pre id="pedidoTxt">Explain the audit report in plain language. Wait before making any changes. Make three lists: 1) errors in any version of Claude, including conflicting rules, paths and commands that do not exist, and a memory index longer than 200 lines; 2) text written for older versions, with the version each item was written for; 3) decisions only I can make. When two rules conflict, show me both passages side by side and ask which one to follow. Also tell me what the audit did not read. Then read the README for https://github.com/inematds/regras-em-dia and tell me if I need the map that shows who reads each file. I need it if I have more than one account, have bots that call Claude, or use Codex with the same rules. If I need it, download the kit into a separate folder and run the map. It only reads files. Get my approval for each change. Back up the files first, apply only the changes I approve, and show me the before and after. Ask me before removing any safety rule or confirmation prompt. The kit answers in Portuguese: translate its output into English for me.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -671,8 +671,8 @@
 <p class="kicker">Measured</p>
 <h2>The same tasks with the old rule and the corrected rule</h2>
 <div class="numeros">
-<div class="numero"><b>−43%</b><span>less time. The total fell from 611 to 350 seconds.</span></div>
-<div class="numero"><b>−41%</b><span>less text from Claude, measured in output tokens.</span></div>
+<div class="numero"><b>−43%</b><span>in time. The total fell from 611 to 350 seconds.</span></div>
+<div class="numero"><b>−41%</b><span>in text from Claude, measured in output tokens.</span></div>
 <div class="numero"><b>0 → 3</b><span>correct answers out of 3 after we moved the information from line 215 into the memory index.</span></div>
 <div class="numero"><b>4 out of 4</b><span>deliberately added flaws in a test project were caught by the audit using Opus 5.6. It kept the good rule, left all files untouched, and asked the owner to choose between conflicting rules. We ran the audit once.</span></div>
 <div class="numero"><b>102</b><span>runs on December 22, 2026. We tested 4 versions of Opus and 5 flaws, with 3 rounds under each condition.</span></div>
@@ -690,13 +690,13 @@
 <details><summary>How often should I run the audit?</summary><p>Run it when you switch Claude versions or notice Claude doing the opposite of what you asked.</p></details>
 <details><summary>I typed the command and nothing happened. What now?</summary><p>Make sure you’re using Claude Code 2.1.283 or later. The audit also relies on a built-in recipe called claude-api. If someone turned it off in settings, the command won’t work.</p></details>
 <details><summary>Does it work with Codex?</summary><p>The command runs in Claude Code. It also reads AGENTS.md, the instructions file for Codex, but evaluates it based on how Claude works. Check any suggested changes in tone in Codex before accepting them.</p></details>
-<details><summary>How is this different from Audite seu Claude?</summary><p>We built that kit for people switching to Fable 5.2. Its report uses charts. This guide uses the audit built into Claude Code, compares versions, and helps when multiple AI tools read your instructions.</p></details>
+<details><summary>How is this different from Audit Your Claude?</summary><p>We built that kit for people switching to Fable 5.2. Its report uses charts. This guide uses the audit built into Claude Code, compares versions, and helps when multiple AI tools read your instructions.</p></details>
 </div>
 </div></div></section>
 
 <section class="fecho"><div class="wrap">
 <h2>Which rule did you write for Claude months ago and never read again?</h2>
-<p>The Regras em Dia guide and kit are free online at inema.club.</p>
+<p>The Rules Up to Date guide and kit are free online at inema.club.</p>
 <div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
 <p class="tresv"><a href="https://github.com/inematds/regras-em-dia/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/regras-em-dia" target="_blank" rel="noopener">The kit on GitHub</a></p>
 </div></section>
@@ -705,7 +705,7 @@
 
 <footer><div class="wrap">
   <nav aria-label="Footer">
-    <span>Up-to-Date Rules · an INEMA kit</span>
+    <span>Rules Up to Date · an INEMA kit</span>
     <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
     <a href="https://github.com/inematds/regras-em-dia" target="_blank" rel="noopener">GitHub</a>
   </nav>

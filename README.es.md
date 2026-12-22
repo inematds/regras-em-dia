@@ -75,7 +75,7 @@ Las salidas del kit están en portugués.
 
 ```bash
 cd regras-em-dia
-python3 mapa.py ~/meu-projeto --config ~/.claude --config ~/.claude-conta2 --indice <caminho>/MEMORY.md
+python3 mapa.py ~/meu-projeto --config ~/.claude --config ~/.claude-conta2 --indice ~/.claude/projects/PASTA-DO-PROJETO/memory/MEMORY.md
 ```
 
 | Opción | Para qué |
@@ -117,7 +117,7 @@ El mapa solo lee archivos. Omite settings, `.mcp.json`, `.env` y las credenciale
 | [Registro de cambios de Claude Code](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | las versiones citadas aquí |
 | Guía de migración incluida en Claude Code (skill `claude-api`) | qué cambia en Opus 4.8, 5.5 y Fable 5.2 |
 
-Proyecto independiente de INEMA, sin vínculo con Anthropic.
+Proyecto de INEMA, sin vínculo con Anthropic.
 
 ## Guías relacionadas
 

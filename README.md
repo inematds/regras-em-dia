@@ -73,7 +73,7 @@ Quem faz: 🧠 sessão (você, com a IA ao lado) · ⚙️ script · 🤖 `claud
 
 ```bash
 cd regras-em-dia
-python3 mapa.py ~/meu-projeto --config ~/.claude --config ~/.claude-conta2 --indice <caminho>/MEMORY.md
+python3 mapa.py ~/meu-projeto --config ~/.claude --config ~/.claude-conta2 --indice ~/.claude/projects/PASTA-DO-PROJETO/memory/MEMORY.md
 ```
 
 | Opção | Para quê |
