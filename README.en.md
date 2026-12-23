@@ -12,6 +12,8 @@ A free guide and kit for Claude Code users who have accumulated a lot of instruc
 
 Full guide with an overview and step-by-step instructions at **https://inematds.github.io/regras-em-dia/guia/en/**
 
+🎬 Video: https://www.youtube.com/watch?v=LZYvAjTOVf0 (Short, 46 s, in Portuguese: who reads your agents’ rules?)
+
 ## Three views
 
 | View | Where | What it’s for |

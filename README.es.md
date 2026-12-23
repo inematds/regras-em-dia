@@ -12,6 +12,8 @@ Una guía y un kit gratuitos para quienes usan Claude Code y ya acumularon mucha
 
 La guía completa, con la página de presentación y el paso a paso, está en **https://inematds.github.io/regras-em-dia/guia/es/**
 
+🎬 Video: https://www.youtube.com/watch?v=LZYvAjTOVf0 (Short, 46 s, en portugués: ¿quién lee las reglas de tus agentes?)
+
 ## Tres perspectivas
 
 | Perspectiva | Dónde | Para qué |

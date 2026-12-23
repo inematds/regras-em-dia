@@ -12,6 +12,8 @@ Um guia e um kit gratuitos para quem usa o Claude Code e já juntou muitas instr
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/regras-em-dia/guia/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=LZYvAjTOVf0 (Short, 46 s: quem lê as regras dos seus agentes?)
+
 ## Três visões
 
 | Visão | Onde | Para quê |
