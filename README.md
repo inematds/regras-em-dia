@@ -49,6 +49,25 @@ Somadas, as 96 chamadas dos quatro primeiros testes caíram de 611 s para 350 s 
 
 A auditoria de verdade, rodada uma vez sobre [exemplos/loja](exemplos/loja), achou os 4 defeitos plantados, manteve a regra legítima e não mudou nada: [relatório](exemplos/relatorio-da-auditoria.md).
 
+## O que vem no kit
+
+Este kit serve para você ver quem lê cada regra do seu Claude, pedir o conserto do que atrapalha e testar a mudança antes de confiar nela. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Mapa de quem lê as regras](mapa.py)**: lista o que corrigir já e o que conferir com cada modelo, conta ou robô que lê as suas regras. Só lê, não muda nada.
+- **[Medidor do índice da memória](mapa.py)**: conta quantas linhas do índice da memória ficam de fora no início da sessão. É uma opção do mapa.
+- **[Pedido pronto para o relatório](README.md)**: pede ao Claude que explique a auditoria em três listas e só mude o que você aprovar, com cópia guardada antes.
+- **[Bancada de antes e depois](bancada/bancada.py)**: repete tarefas de teste com a regra velha e a corrigida, e anota acertos, tempo e gasto em cada versão do Claude.
+
+**O que vem junto**
+
+- **[Playbook](PLAYBOOK.md)**: leva você do treino num projeto de teste até as regras do seu projeto, com o que conferir nos passos.
+- **[Loja de treino](exemplos/loja)**: traz um projeto pequeno com 4 defeitos plantados e uma regra boa, para você treinar sem mexer no seu.
+- **[Relatório de exemplo](exemplos/relatorio-da-auditoria.md)**: mostra a auditoria real feita sobre a loja: os 4 achados, o motivo de cada um e as trocas sugeridas.
+- **[Resultados medidos](bancada/RESULTADOS.md)**: reúne o que medimos em quatro versões do Opus, com 3 rodadas de cada lado, inclusive onde não houve ganho.
+- **[Testes do mapa](tests/test_mapa.py)**: confere em 14 testes se o mapa acha o que promete, não abre arquivos de segredo e não altera nada.
+
 ---
 
 ## O processo, do início ao fim

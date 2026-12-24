@@ -49,6 +49,25 @@ Across the 96 calls in the first four tests, total runtime fell from 611 s to 35
 
 A single run of the actual audit on [exemplos/loja](exemplos/loja) found all 4 seeded issues, kept the valid rule, and left the files untouched. See the [report](exemplos/relatorio-da-auditoria.md).
 
+## What’s in the kit
+
+This kit helps you see who reads each of your Claude rules, ask for fixes to whatever gets in the way, and test the change before you rely on it. Here’s what you get:
+
+**The main pieces**
+
+- **[Map of who reads the rules](mapa.py)**: lists what to fix right away and what to check with each model, account, or bot that reads your rules. It only reads and changes nothing.
+- **[Memory index meter](mapa.py)**: counts how many lines of the memory index get left out at the start of a session. It's an option in the map.
+- **[Ready-made prompt for the report](README.en.md)**: asks Claude to explain the audit in three lists and change only what you approve, with a backup copy saved first.
+- **[Before-and-after test bench](bancada/bancada.py)**: repeats test tasks with the old rule and the corrected rule, and records correct results, time, and cost for each version of Claude.
+
+**What else is included**
+
+- **[Playbook](PLAYBOOK.en.md)**: takes you from practicing on a test project to the rules for your own project, with what to check at each step.
+- **[Practice shop](exemplos/loja)**: gives you a small project with 4 planted problems and one good rule, so you can practice without touching your own.
+- **[Sample report (in Portuguese)](exemplos/relatorio-da-auditoria.md)**: shows the real audit run on the shop: the 4 findings, the reason for each one, and the suggested replacements.
+- **[Measured results (in Portuguese)](bancada/RESULTADOS.md)**: gathers what we measured across four versions of Opus, with 3 runs on each side, including where there was no improvement.
+- **[Map tests](tests/test_mapa.py)**: checks in 14 tests that the map finds what it promises, doesn't open secret files, and doesn't change anything.
+
 ---
 
 ## The process from start to finish

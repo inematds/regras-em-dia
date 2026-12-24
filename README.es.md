@@ -49,6 +49,25 @@ En total, el tiempo de las 96 llamadas de las primeras cuatro pruebas bajó de 6
 
 Ejecutamos la auditoría real una vez en [exemplos/loja](exemplos/loja). Encontró los 4 defectos introducidos a propósito, conservó la regla válida y dejó los archivos intactos. [Informe](exemplos/relatorio-da-auditoria.md)
 
+## Qué incluye el kit
+
+Este kit te ayuda a ver quién lee cada regla de tu Claude, pedir que se corrija lo que estorba y probar el cambio antes de confiar en él. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Mapa de quién lee las reglas](mapa.py)**: enumera qué corregir ya y qué revisar con cada modelo, cuenta o bot que lee tus reglas. Solo lee, no cambia nada.
+- **[Medidor del índice de la memoria](mapa.py)**: cuenta cuántas líneas del índice de la memoria quedan fuera al inicio de la sesión. Es una opción del mapa.
+- **[Solicitud lista para el informe](README.es.md)**: le pide a Claude que explique la auditoría en tres listas y que solo cambie lo que apruebes, con una copia guardada antes.
+- **[Banco de pruebas de antes y después](bancada/bancada.py)**: repite tareas de prueba con la regla vieja y con la corregida, y anota aciertos, tiempo y consumo en cada versión de Claude.
+
+**Qué más incluye**
+
+- **[Playbook](PLAYBOOK.es.md)**: te lleva de la práctica en un proyecto de prueba a las reglas de tu proyecto, con lo que debes revisar en cada paso.
+- **[Tienda de práctica](exemplos/loja)**: trae un proyecto pequeño con 4 defectos puestos a propósito y una regla buena, para que practiques sin tocar el tuyo.
+- **[Informe de ejemplo (en portugués)](exemplos/relatorio-da-auditoria.md)**: muestra la auditoría real hecha sobre la tienda: los 4 hallazgos, el motivo de cada uno y los reemplazos propuestos.
+- **[Resultados medidos (en portugués)](bancada/RESULTADOS.md)**: reúne lo que medimos en cuatro versiones de Opus, con 3 rondas de cada lado, incluso donde no hubo mejora.
+- **[Pruebas del mapa](tests/test_mapa.py)**: comprueba en 14 pruebas que el mapa encuentra lo que promete, no abre archivos con secretos y no altera nada.
+
 ---
 
 ## El proceso, de principio a fin
