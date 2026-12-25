@@ -49,6 +49,13 @@ Somadas, as 96 chamadas dos quatro primeiros testes caíram de 611 s para 350 s 
 
 A auditoria de verdade, rodada uma vez sobre [exemplos/loja](exemplos/loja), achou os 4 defeitos plantados, manteve a regra legítima e não mudou nada: [relatório](exemplos/relatorio-da-auditoria.md).
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Você precisa de um plano que dê acesso ao Claude Code; confira o preço no site oficial. A auditoria e os testes gastam o limite desse plano. Pela assinatura, não há cobrança por chamada, e o kit não pede chave de API.
+
+- **🧠 IA:** O Claude Code faz a auditoria, explica o relatório, aplica o que você aprovou e repete as tarefas de teste. Tudo gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O mapa mostra quem lê cada arquivo de regras. Roda no seu computador com Python, só lê e não gasta IA.
+
 ## O que vem no kit
 
 Este kit serve para você ver quem lê cada regra do seu Claude, pedir o conserto do que atrapalha e testar a mudança antes de confiar nela. Para isso, você recebe:

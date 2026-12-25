@@ -49,6 +49,13 @@ Across the 96 calls in the first four tests, total runtime fell from 611 s to 35
 
 A single run of the actual audit on [exemplos/loja](exemplos/loja) found all 4 seeded issues, kept the valid rule, and left the files untouched. See the [report](exemplos/relatorio-da-auditoria.md).
 
+## How much it costs
+
+The guide and the kit are free. You need a plan that includes access to Claude Code; check the price on the official website. The audit and the tests use up that plan's limit. With a subscription, there's no charge per call, and the kit doesn't ask for an API key.
+
+- **🧠 AI:** Claude Code runs the audit, explains the report, applies what you approved, and repeats the test tasks. All of it uses your plan's limit.
+- **⚙️ Software, no AI:** The map shows who reads each rules file. It runs on your computer with Python, only reads, and uses no AI.
+
 ## What’s in the kit
 
 This kit helps you see who reads each of your Claude rules, ask for fixes to whatever gets in the way, and test the change before you rely on it. Here’s what you get:
